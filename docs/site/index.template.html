@@ -35,6 +35,8 @@
         <p>Then use the Sass sources or the compiled CSS:</p>
         <pre class="docs-example__code"><code>import '@nenkan/css';                // Sass
 import '@nenkan/css/dist/index.css';  // compiled CSS</code></pre>
+        <p>Or, for a quick page with no build step, load the compiled CSS from a CDN. Pin the version:</p>
+        <pre class="docs-example__code"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@nenkan/css@{{version}}/dist/index.css"&gt;</code></pre>
         <p>The base styles set <code>html { font-size: 62.5% }</code>, so <code>1rem</code> is 10px, and use <code>border-box</code> sizing everywhere.</p>
       </section>
 {{content}}

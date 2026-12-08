@@ -24,6 +24,12 @@ If you want to use the compiled CSS version:
 import '@nenkan/css/dist/index.css'
 ```
 
+Or, for a quick page with no build step, load it from a CDN (pin the version):
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@nenkan/css@0.25.1/dist/index.css">
+```
+
 Documentation with live examples of every component: https://nenkan.github.io/css/
 
 ## Documentation site
