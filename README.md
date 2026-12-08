@@ -2,6 +2,14 @@
 
 ## Installation
 
+The package is published to [GitHub Packages](https://github.com/nenkan/css/pkgs/npm/css), not npmjs.com. Add this to your project's `.npmrc` (installing needs a GitHub token with `read:packages`):
+
+```
+@nenkan:registry=https://npm.pkg.github.com
+```
+
+Then:
+
 ```sh
 npm install @nenkan/css
 ```
@@ -16,12 +24,6 @@ If you want to use the compiled CSS version:
 
 ```js
 import '@nenkan/css/dist/index.css'
-```
-
-If you want to use a CDN version:
-
-```html
-<link rel="stylesheet" href="https://unpkg.com/@nenkan/css@0.25.1/dist/index.css">
 ```
 
 Documentation with live examples of every component: https://nenkan.github.io/css/
@@ -53,7 +55,7 @@ Compile the CSS for distribution:
 npm run build
 ```
 
-Finally, publish to NPM:
+Finally, publish to GitHub Packages (the `.npmrc` in this repo points `@nenkan` there):
 
 ```sh
 npm publish
