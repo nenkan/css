@@ -3,9 +3,15 @@
   "version": "0.25.1",
   "description": "A set of styles shared by Nenkan applications",
   "main": "index.scss",
+  "files": [
+    "*.scss",
+    "dist/"
+  ],
   "scripts": {
     "build": "sass --style=compressed index.scss dist/index.css",
     "build:docs": "npm run build && node scripts/build-docs.mjs",
+    "publish:github": "npm run build && npm publish",
+    "publish:npm": "npm run build && npm publish --@nenkan:registry=https://registry.npmjs.org --access public",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "nenkan",

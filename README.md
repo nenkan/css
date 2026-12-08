@@ -49,14 +49,11 @@ git tag -a v0.8.0
 git push --tags
 ```
 
-Compile the CSS for distribution:
+Then publish. Each command builds `dist/` first:
 
 ```sh
-npm run build
+npm run publish:github   # GitHub Packages (the .npmrc in this repo points @nenkan there)
+npm run publish:npm      # npmjs.com, as a public package
 ```
 
-Finally, publish to GitHub Packages (the `.npmrc` in this repo points `@nenkan` there):
-
-```sh
-npm publish
-```
+`publish:npm` needs `npm login --registry=https://registry.npmjs.org` once, as a maintainer of `@nenkan/css` on npmjs.com (`nbkhope`). The published files are the Sass sources and `dist/` (`files` in package.json).
