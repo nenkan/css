@@ -1,4 +1,3 @@
 # Layout helpers
 
-- `.container`: centered fixed-width container.
-- `.container--fluid`: full-width container with responsive page gutters.
+Moved to the documentation site: https://nenkan.github.io/css/#layout (source: `docs/site/sections/13-layout.html`).

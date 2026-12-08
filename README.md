@@ -21,10 +21,21 @@ import '@nenkan/css/dist/index.css'
 If you want to use a CDN version:
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@nenkan/css@0.25.0/dist/index.css">
+<link rel="stylesheet" href="https://unpkg.com/@nenkan/css@0.25.1/dist/index.css">
 ```
 
-Layout documentation is available under `docs/`.
+Documentation with live examples of every component: https://nenkan.github.io/css/
+
+## Documentation site
+
+The docs live in `docs/site/`: one file per component in `docs/site/sections/`, each with `<example>` blocks that are shown both rendered and as HTML. Preview them with:
+
+```sh
+npm run build:docs   # builds dist/ and _site/
+npx serve _site
+```
+
+Every push to `master` publishes them to GitHub Pages (`.github/workflows/pages.yml`).
 
 ## Deployment
 

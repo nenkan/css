@@ -1,0 +1,116 @@
+/* Layout for the documentation site only; not part of @nenkan/css. */
+
+.docs-version {
+  font-size: 1.2rem;
+  opacity: 0.8;
+  text-shadow: none;
+}
+
+.docs-layout {
+  display: flex;
+  gap: 32px;
+  padding-bottom: 48px;
+  padding-top: 24px;
+}
+
+.docs-sidebar {
+  flex-shrink: 0;
+  width: 180px;
+}
+
+.docs-sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: sticky;
+  top: 16px;
+}
+
+.docs-sidebar li {
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+}
+
+.docs-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.docs-section {
+  border-bottom: 1px solid #dddddd;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  scroll-margin-top: 16px;
+}
+
+.docs-section h2 {
+  font-size: 2.4rem;
+  font-weight: 600;
+}
+
+.docs-section code {
+  background-color: #f4f4f4;
+  border-radius: 4px;
+  font-size: 1.3rem;
+  padding: 1px 4px;
+}
+
+.docs-example {
+  margin-bottom: 24px;
+}
+
+.docs-example__title {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.docs-example__preview {
+  border: 1px solid #dddddd;
+  border-radius: 4px 4px 0 0;
+  padding: 16px;
+  /* Keeps fixed-position examples (modal, floating notice) inside the box. */
+  transform: translateZ(0);
+}
+
+.docs-example__preview--tall {
+  min-height: 240px;
+}
+
+.docs-example__code {
+  background-color: #f4f4f4;
+  border: 1px solid #dddddd;
+  border-radius: 0 0 4px 4px;
+  border-top: 0;
+  font-size: 1.3rem;
+  margin: 0 0 16px;
+  overflow: auto;
+  padding: 12px 16px;
+}
+
+.docs-example__code code {
+  background-color: transparent;
+  padding: 0;
+}
+
+.docs-section > .docs-example__code {
+  border-radius: 4px;
+  border-top: 1px solid #dddddd;
+}
+
+@media screen and (max-width: 799px) {
+  .docs-layout {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .docs-sidebar {
+    width: auto;
+  }
+
+  .docs-sidebar ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    position: static;
+  }
+}

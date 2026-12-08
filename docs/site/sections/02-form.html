@@ -1,0 +1,41 @@
+<!-- title: Form -->
+<p>Wrap each field in <code>.form-group</code>; its direct <code>&lt;label&gt;</code> is styled for you. Use <code>.form-label</code> for a label outside a group.</p>
+<example title="Fields">
+  <form>
+    <div class="form-group">
+      <label for="docs-email">Email</label>
+      <input class="input" id="docs-email" type="email" placeholder="you@example.com">
+      <div class="form-group__explanation">We never share it.</div>
+    </div>
+    <div class="form-group">
+      <label for="docs-notes">Notes</label>
+      <textarea class="textarea" id="docs-notes" rows="3"></textarea>
+    </div>
+    <div class="form-group form-group--inline">
+      <label for="docs-size">Size</label>
+      <select class="input" id="docs-size"><option>Small</option><option>Large</option></select>
+    </div>
+  </form>
+</example>
+<example title="Errors">
+  <div class="form-group form-group--error">
+    <label for="docs-name">Name</label>
+    <input class="input" id="docs-name" value="">
+    <div class="form-group__error">Name is required.</div>
+  </div>
+  <input class="input input--error" aria-label="Field with an error" value="Single field marked with input--error">
+</example>
+<example title="Input group">
+  <div class="input-group">
+    <input class="input input--has-right" aria-label="Search">
+    <button class="button input-group__right">Search</button>
+  </div>
+</example>
+<example title="Submit error">
+  <div class="form__submit-button-group">
+    <button class="button button--primary">Save</button>
+    <div class="form__submit-button-error">Could not save. Try again.</div>
+  </div>
+  <div class="margin-top-3" style="height: 24px"></div>
+</example>
+<p><code>.input-attached-error</code> (with <code>__close</code>) shows an error attached below a field; position its parent with <code>.position-relative</code>.</p>

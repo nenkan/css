@@ -1,0 +1,19 @@
+<!-- title: Layout -->
+<ul>
+  <li><code>.container</code>: centered, at most 792px wide from 800px screens up, with an 8px side margin below that.</li>
+  <li><code>.container--fluid</code>: full width, with page gutters of 16px, 24px from 800px and 32px from 1240px.</li>
+  <li><code>.column-12</code> is full width; <code>.column-md-6</code> is half width from 800px. Put them in a <code>.display-flex</code> row.</li>
+  <li><code>.section</code> adds vertical spacing; <code>.section--with-items</code> spaces its children apart, and <code>.section--right-aligned</code> aligns them right.</li>
+</ul>
+<example title="Columns">
+  <div class="display-flex" style="flex-wrap: wrap">
+    <div class="column-12 column-md-6"><div class="panel">Half from 800px</div></div>
+    <div class="column-12 column-md-6"><div class="panel">Half from 800px</div></div>
+  </div>
+</example>
+<example title="Section with items">
+  <div class="section section--with-items section--right-aligned">
+    <button class="button">Cancel</button>
+    <button class="button button--primary">Save</button>
+  </div>
+</example>

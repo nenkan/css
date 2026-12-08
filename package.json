@@ -5,6 +5,7 @@
   "main": "index.scss",
   "scripts": {
     "build": "sass --style=compressed index.scss dist/index.css",
+    "build:docs": "npm run build && node scripts/build-docs.mjs",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "nenkan",
