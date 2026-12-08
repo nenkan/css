@@ -2,16 +2,14 @@
 
 ## Installation
 
-The package is published to [GitHub Packages](https://github.com/nenkan/css/pkgs/npm/css), not npmjs.com. Add this to your project's `.npmrc` (installing needs a GitHub token with `read:packages`):
+```sh
+npm install @nenkan/css
+```
+
+The package is on [npmjs.com](https://www.npmjs.com/package/@nenkan/css) and [GitHub Packages](https://github.com/nenkan/css/pkgs/npm/css). To install from GitHub Packages instead, add this to your project's `.npmrc` (it needs a GitHub token with `read:packages`):
 
 ```
 @nenkan:registry=https://npm.pkg.github.com
-```
-
-Then:
-
-```sh
-npm install @nenkan/css
 ```
 
 If you want to include the Sass version:

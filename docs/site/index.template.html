@@ -30,9 +30,8 @@
         <h1 id="getting-started">Nenkan CSS</h1>
         <p>The stylesheet shared by Nenkan applications. Every example below is rendered with version {{version}}, built from the same commit as this page.</p>
         <h3>Install</h3>
-        <p>The package is published to <a class="underline" href="https://github.com/nenkan/css/pkgs/npm/css">GitHub Packages</a>. Point the <code>@nenkan</code> scope there in your project's <code>.npmrc</code> (installing needs a GitHub token with <code>read:packages</code>):</p>
-        <pre class="docs-example__code"><code>@nenkan:registry=https://npm.pkg.github.com</code></pre>
         <pre class="docs-example__code"><code>npm install @nenkan/css</code></pre>
+        <p>It's on <a class="underline" href="https://www.npmjs.com/package/@nenkan/css">npmjs.com</a> and <a class="underline" href="https://github.com/nenkan/css/pkgs/npm/css">GitHub Packages</a>. To install from GitHub Packages, add <code>@nenkan:registry=https://npm.pkg.github.com</code> to your project's <code>.npmrc</code> (it needs a GitHub token with <code>read:packages</code>).</p>
         <p>Then use the Sass sources or the compiled CSS:</p>
         <pre class="docs-example__code"><code>import '@nenkan/css';                // Sass
 import '@nenkan/css/dist/index.css';  // compiled CSS</code></pre>
