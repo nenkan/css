@@ -2,9 +2,10 @@ name: Deploy docs to GitHub Pages
 
 # Publishes https://nenkan.github.io/css/ (the package's npm homepage) from
 # docs/site/, using the stylesheet built from the same commit.
+# Manual only, to save GitHub Actions minutes: run it from the Actions tab
+# ("Run workflow") or with `gh workflow run pages.yml -R nenkan/css` after
+# changing what it publishes.
 on:
-  push:
-    branches: ["master"]
   workflow_dispatch:
 
 permissions:

@@ -41,7 +41,7 @@ npm run build:docs   # builds dist/ and _site/
 npx serve _site
 ```
 
-Every push to `master` publishes them to GitHub Pages (`.github/workflows/pages.yml`).
+To publish them to GitHub Pages, run the "Deploy docs to GitHub Pages" workflow by hand (`gh workflow run pages.yml -R nenkan/css`, or "Run workflow" in the Actions tab). It doesn't run on push, to save GitHub Actions minutes, so run it after changing the docs or releasing a new version.
 
 ## Deployment
 
