@@ -6,6 +6,7 @@
 // gives the preview room for fixed-position components such as the modal). Every example is written
 // once and shown twice: rendered with the stylesheet built from this commit,
 // and as its HTML source. Run `npm run build:docs` (it builds dist/ first).
+import { createHash } from 'node:crypto';
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -64,6 +65,15 @@ async function readSection(fileName) {
   return { id, title: titleMatch[1], body: body.trim() };
 }
 
+// A short hash of the file's content for its link (`site.css?v=<hash>`), so
+// browsers fetch a stylesheet again as soon as it changes. It goes in the query
+// and not in the file name because each GitHub Pages deploy deletes the old
+// files: a page still cached from before a deploy would lose its styles.
+async function hashFile(filePath) {
+  const content = await readFile(filePath);
+  return createHash('sha256').update(content).digest('hex').slice(0, 12);
+}
+
 async function main() {
   const packageJson = JSON.parse(await readFile(path.join(repositoryRoot, 'package.json'), 'utf8'));
   const fileNames = (await readdir(sectionsDirectory)).filter((name) => name.endsWith('.html')).sort();
@@ -71,6 +81,10 @@ async function main() {
   for (const fileName of fileNames) {
     sections.push(await readSection(fileName));
   }
+
+  const siteStylesheet = path.join(siteSource, 'site.css');
+  // The stylesheet these docs demonstrate, built from this commit.
+  const nenkanStylesheet = path.join(repositoryRoot, 'dist', 'index.css');
 
   const template = await readFile(path.join(siteSource, 'index.template.html'), 'utf8');
   const navigation = sections
@@ -85,15 +99,16 @@ async function main() {
     .join('\n');
   const html = template
     .replaceAll('{{version}}', escapeHtml(packageJson.version))
+    .replace('{{nenkanCssHash}}', await hashFile(nenkanStylesheet))
+    .replace('{{siteCssHash}}', await hashFile(siteStylesheet))
     .replace('{{navigation}}', navigation)
     .replace('{{content}}', content);
 
   await rm(outputDirectory, { recursive: true, force: true });
   await mkdir(outputDirectory, { recursive: true });
   await writeFile(path.join(outputDirectory, 'index.html'), html);
-  await copyFile(path.join(siteSource, 'site.css'), path.join(outputDirectory, 'site.css'));
-  // The stylesheet these docs demonstrate, built from this commit.
-  await copyFile(path.join(repositoryRoot, 'dist', 'index.css'), path.join(outputDirectory, 'nenkan.css'));
+  await copyFile(siteStylesheet, path.join(outputDirectory, 'site.css'));
+  await copyFile(nenkanStylesheet, path.join(outputDirectory, 'nenkan.css'));
   // GitHub Pages: serve files as they are (no Jekyll processing).
   await writeFile(path.join(outputDirectory, '.nojekyll'), '');
   console.log(`Built _site/ for @nenkan/css ${packageJson.version}: ${sections.length} sections.`);
