@@ -1,6 +1,8 @@
 // Builds the documentation site (https://nenkan.github.io/css/) into _site/.
 //
-// Each component is one file in docs/site/sections/, read in file-name order.
+// Every page uses docs/site/page.template.html. The home page's content is
+// docs/site/home.html. Each component is one file in docs/site/sections/, read
+// in file-name order, and gets its own page: 01-button.html becomes button/.
 // A section starts with `<!-- title: Name -->`, then any HTML (the description),
 // and `<example title="...">...</example>` blocks (`<example title="..." tall>`
 // gives the preview room for fixed-position components such as the modal). Every example is written
@@ -39,7 +41,7 @@ function renderExample(sectionId, title, markup, index, isTall) {
   const headingId = `${sectionId}-example-${index + 1}`;
   return `
         <div class="docs-example">
-          <h3 class="docs-example__title" id="${headingId}">${escapeHtml(title)}</h3>
+          <h2 class="docs-example__title" id="${headingId}">${escapeHtml(title)}</h2>
           <div class="docs-example__preview${isTall ? ' docs-example__preview--tall' : ''}">
 ${source}
           </div>
@@ -62,7 +64,7 @@ async function readSection(fileName) {
       exampleIndex += 1;
       return rendered;
     });
-  return { id, title: titleMatch[1], body: body.trim() };
+  return { id, fileName, title: titleMatch[1], body: body.trim() };
 }
 
 // A short hash of the file's content for its link (`site.css?v=<hash>`), so
@@ -74,8 +76,45 @@ async function hashFile(filePath) {
   return createHash('sha256').update(content).digest('hex').slice(0, 12);
 }
 
+// Replaces each {{name}} in the template with its value.
+function fillTemplate(template, values) {
+  return template.replace(/\{\{(\w+)\}\}/g, (_match, name) => {
+    if (!Object.hasOwn(values, name)) {
+      throw new Error(`No value for {{${name}}} in the template`);
+    }
+    return values[name];
+  });
+}
+
+// `root` is the relative path from the page to the site's home ('./' or '../').
+function renderNavigation(sections, root, currentId) {
+  const links = [{ id: '', title: 'Getting started' }, ...sections];
+  return links
+    .map(({ id, title }) => {
+      const href = id === '' ? root : `${root}${id}/`;
+      const current = id === currentId ? ' aria-current="page"' : '';
+      return `          <li><a href="${href}"${current}>${escapeHtml(title)}</a></li>`;
+    })
+    .join('\n');
+}
+
+// The docs used to be one page, so old links such as `/css/#button` and
+// `/css/#button-example-1` arrive at the home page. Send them on.
+function renderOldLinkRedirect(sections) {
+  return `    <script>
+      const componentIds = ${JSON.stringify(sections.map((section) => section.id))};
+      const anchor = location.hash.slice(1);
+      const componentId = componentIds.find((id) => anchor === id || anchor.startsWith(id + '-example-'));
+      if (componentId) {
+        location.replace(componentId + '/' + (anchor === componentId ? '' : location.hash));
+      }
+    </script>
+`;
+}
+
 async function main() {
   const packageJson = JSON.parse(await readFile(path.join(repositoryRoot, 'package.json'), 'utf8'));
+  const version = escapeHtml(packageJson.version);
   const fileNames = (await readdir(sectionsDirectory)).filter((name) => name.endsWith('.html')).sort();
   const sections = [];
   for (const fileName of fileNames) {
@@ -86,32 +125,56 @@ async function main() {
   // The stylesheet these docs demonstrate, built from this commit.
   const nenkanStylesheet = path.join(repositoryRoot, 'dist', 'index.css');
 
-  const template = await readFile(path.join(siteSource, 'index.template.html'), 'utf8');
-  const navigation = sections
-    .map((section) => `          <li><a href="#${section.id}">${escapeHtml(section.title)}</a></li>`)
-    .join('\n');
-  const content = sections
-    .map((section) => `
-      <section class="docs-section" aria-labelledby="${section.id}">
-        <h2 id="${section.id}">${escapeHtml(section.title)}</h2>
-        ${section.body}
-      </section>`)
-    .join('\n');
-  const html = template
-    .replaceAll('{{version}}', escapeHtml(packageJson.version))
-    .replace('{{nenkanCssHash}}', await hashFile(nenkanStylesheet))
-    .replace('{{siteCssHash}}', await hashFile(siteStylesheet))
-    .replace('{{navigation}}', navigation)
-    .replace('{{content}}', content);
+  const template = await readFile(path.join(siteSource, 'page.template.html'), 'utf8');
+  const homeContent = await readFile(path.join(siteSource, 'home.html'), 'utf8');
+  const sharedValues = {
+    version,
+    nenkanCssHash: await hashFile(nenkanStylesheet),
+    siteCssHash: await hashFile(siteStylesheet),
+  };
 
   await rm(outputDirectory, { recursive: true, force: true });
   await mkdir(outputDirectory, { recursive: true });
-  await writeFile(path.join(outputDirectory, 'index.html'), html);
+
+  const homePage = fillTemplate(template, {
+    ...sharedValues,
+    title: `Nenkan CSS ${version}: components and helpers`,
+    description: 'Documentation for @nenkan/css, the stylesheet shared by Nenkan applications: buttons, forms, notices, panels, tables, pagination, layout and helper classes, with live examples.',
+    path: '',
+    root: './',
+    headScript: renderOldLinkRedirect(sections),
+    source: 'home.html',
+    navigation: renderNavigation(sections, './', ''),
+    content: fillTemplate(homeContent, { version }),
+  });
+  await writeFile(path.join(outputDirectory, 'index.html'), homePage);
+
+  for (const section of sections) {
+    const title = escapeHtml(section.title);
+    const page = fillTemplate(template, {
+      ...sharedValues,
+      title: `${title} · Nenkan CSS ${version}`,
+      description: `${title} in @nenkan/css: live examples with their HTML.`,
+      path: `${section.id}/`,
+      root: '../',
+      headScript: '',
+      source: `sections/${section.fileName}`,
+      navigation: renderNavigation(sections, '../', section.id),
+      content: `
+      <section class="docs-section" aria-labelledby="${section.id}">
+        <h1 id="${section.id}">${title}</h1>
+        ${section.body}
+      </section>`,
+    });
+    await mkdir(path.join(outputDirectory, section.id));
+    await writeFile(path.join(outputDirectory, section.id, 'index.html'), page);
+  }
+
   await copyFile(siteStylesheet, path.join(outputDirectory, 'site.css'));
   await copyFile(nenkanStylesheet, path.join(outputDirectory, 'nenkan.css'));
   // GitHub Pages: serve files as they are (no Jekyll processing).
   await writeFile(path.join(outputDirectory, '.nojekyll'), '');
-  console.log(`Built _site/ for @nenkan/css ${packageJson.version}: ${sections.length} sections.`);
+  console.log(`Built _site/ for @nenkan/css ${packageJson.version}: the home page and ${sections.length} component pages.`);
 }
 
 main().catch((error) => {

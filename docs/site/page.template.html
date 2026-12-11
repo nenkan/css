@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}">
+    <link rel="canonical" href="https://nenkan.github.io/css/{{path}}">
+    <link rel="stylesheet" href="{{root}}nenkan.css?v={{nenkanCssHash}}">
+    <link rel="stylesheet" href="{{root}}site.css?v={{siteCssHash}}">
+{{headScript}}  </head>
+  <body>
+    <header class="header">
+      <div class="container--fluid header__inner">
+        <a class="header__title" href="{{root}}">@nenkan/css <span class="docs-version">{{version}}</span></a>
+        <ul class="header__navigation">
+          <li class="header__navigation-item"><a href="https://github.com/nenkan/css/pkgs/npm/css">Package</a></li>
+          <li class="header__navigation-item header__navigation-item--no-margin"><a href="https://github.com/nenkan/css">GitHub</a></li>
+        </ul>
+      </div>
+    </header>
+    <div class="container--fluid docs-layout">
+      <nav class="docs-sidebar" aria-label="Components">
+        <ul>
+{{navigation}}
+        </ul>
+      </nav>
+      <main class="docs-main">
+{{content}}
+      </main>
+    </div>
+    <footer class="footer">
+      @nenkan/css {{version}} · MIT License · <a href="https://github.com/nenkan/css/blob/master/docs/site/{{source}}">Edit this page on GitHub</a>
+    </footer>
+  </body>
+</html>

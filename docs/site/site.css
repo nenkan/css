@@ -31,21 +31,17 @@
   margin-bottom: 6px;
 }
 
+.docs-sidebar a[aria-current] {
+  font-weight: 600;
+}
+
 .docs-main {
   flex: 1;
   min-width: 0;
 }
 
 .docs-section {
-  border-bottom: 1px solid #dddddd;
-  margin-bottom: 32px;
   padding-bottom: 16px;
-  scroll-margin-top: 16px;
-}
-
-.docs-section h2 {
-  font-size: 2.4rem;
-  font-weight: 600;
 }
 
 .docs-section code {
@@ -60,6 +56,7 @@
 }
 
 .docs-example__title {
+  font-size: 1.6rem;
   font-weight: 600;
   margin-bottom: 8px;
 }

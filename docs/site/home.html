@@ -1,0 +1,13 @@
+<section class="docs-section" aria-labelledby="getting-started">
+  <h1 id="getting-started">Nenkan CSS</h1>
+  <p>The stylesheet shared by Nenkan applications. Each component has its own page, with examples rendered by version {{version}}, built from the same commit as these docs.</p>
+  <h2>Install</h2>
+  <pre class="docs-example__code"><code>npm install @nenkan/css</code></pre>
+  <p>It's on <a class="underline" href="https://www.npmjs.com/package/@nenkan/css">npmjs.com</a> and <a class="underline" href="https://github.com/nenkan/css/pkgs/npm/css">GitHub Packages</a>. To install from GitHub Packages, add <code>@nenkan:registry=https://npm.pkg.github.com</code> to your project's <code>.npmrc</code> (it needs a GitHub token with <code>read:packages</code>).</p>
+  <p>Then use the Sass sources or the compiled CSS:</p>
+  <pre class="docs-example__code"><code>import '@nenkan/css';                // Sass
+import '@nenkan/css/dist/index.css';  // compiled CSS</code></pre>
+  <p>Or, for a quick page with no build step, load the compiled CSS from a CDN. Pin the version:</p>
+  <pre class="docs-example__code"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@nenkan/css@{{version}}/dist/index.css"&gt;</code></pre>
+  <p>The base styles set <code>html { font-size: 62.5% }</code>, so <code>1rem</code> is 10px, and use <code>border-box</code> sizing everywhere.</p>
+</section>

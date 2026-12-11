@@ -34,7 +34,7 @@ Documentation with live examples of every component: https://nenkan.github.io/cs
 
 ## Documentation site
 
-The docs live in `docs/site/`: one file per component in `docs/site/sections/`, each with `<example>` blocks that are shown both rendered and as HTML. Preview them with:
+The docs live in `docs/site/`: `home.html` is the home page, and each file in `docs/site/sections/` becomes a component's own page (`01-button.html` is published at `/css/button/`), with `<example>` blocks that are shown both rendered and as HTML. Preview them with:
 
 ```sh
 npm run build:docs   # builds dist/ and _site/
